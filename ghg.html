@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zoom Background Hover</title>
+
+  <style>
+    body {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* background image */
+    .bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("image.jpg");
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s ease;
+    }
+
+    /* dark overlay */
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      transition: background 0.6s ease;
+    }
+
+    /* text content */
+    .content {
+      position: relative;
+      color: white;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.6s ease;
+    }
+
+    /* hover effects */
+    .card:hover .bg {
+      transform: scale(1.15);
+    }
+
+    .card:hover .bg::after {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .card:hover .content {
+      transform: translateY(-60%);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="bg"></div>
+    <div class="content">
+      <h2>Hello</h2>
+      <p>Hover me</p>
+    </div>
+  </div>
+
+</body>
+</html>
