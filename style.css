@@ -20,7 +20,6 @@ body {
     line-height: 1.6;
     transition: background 0.3s, color 0.3s;
     font-size: 100%;
-    width:100%;
     font-family: 'ADLaM Display';font-size: 17px;
 }
 body.light {
@@ -91,6 +90,9 @@ body.light .nav-links a:hover {
 .nav-link.active {
     color:#2b6cff;
 }
+body.light .nav-link.active {
+    color:#2b6cff;
+}
 body.light .check:hover {
     color:black;
 }
@@ -99,13 +101,11 @@ body.light .check:hover {
     list-style: none;
 }
 nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 15px 30px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1px 1px;
+    font-weight: 100;
     }
 .nav-links:active {
       color: hsl(223, 68%, 44%);
@@ -161,7 +161,7 @@ body.light .span:hover {
     margin-top: 30px;
     margin-bottom: 30px;
     height: 50px;
-    width: 100x;
+    width: 100px;
 }
 
 .hero-left .cta a:nth-child(1) button {
